@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+body {
+  background-color: #f2e7cf;
+  color: #241911;
+}
+
+.papel-antiguo {
+  background-color: rgba(242, 231, 207, 0.58);
+  background-image:
+    radial-gradient(ellipse at center, rgba(242, 231, 207, 0.48) 35%, rgba(226, 206, 168, 0.76) 100%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(139, 101, 46, 0.05) 31px,
+      rgba(139, 101, 46, 0.05) 32px
+    );
+}
+
+.postal-borde {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #6d1313 0px,
+    #6d1313 12px,
+    #f6ebd4 12px,
+    #f6ebd4 18px,
+    #14452b 18px,
+    #14452b 30px,
+    #f6ebd4 30px,
+    #f6ebd4 36px,
+    #b8860b 36px,
+    #b8860b 44px,
+    #f6ebd4 44px,
+    #f6ebd4 50px
+  );
+}
+
+@keyframes nieve-caida {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 108vh, 0);
+  }
+}
+
+.copo-nieve {
+  animation-name: nieve-caida;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes foco-brillo {
+  0%,
+  100% {
+    opacity: 0.95;
+    filter: brightness(1.15);
+  }
+  50% {
+    opacity: 0.55;
+    filter: brightness(0.85);
+  }
+}
+
+.foco-par {
+  animation: foco-brillo 2.2s ease-in-out infinite;
+}
+
+.foco-impar {
+  animation: foco-brillo 2.2s ease-in-out 1.1s infinite;
+}
